@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Platform Rights</title>
+
+<style>
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #2d739b;
+    color: #080808;
+    overflow-x: hidden;
+}
+
+/* Fixed background */
+
+.background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #2d739b;
+    z-index: -1;
+}
+
+video {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: 0;
+    filter: blur(2px) brightness(0.8);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    position: fixed;
+    z-index: 1000;
+    top: 18px;
+    left: 5%;
+    width: 90%;
+    height: 80px;
+
+    background: white;
+    border: 3px solid black;
+    border-radius: 9px;
+    box-shadow: 5px 5px 0 #ffb000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 1000;
+    letter-spacing: -1px;
+    transition: .5s;
+}
+
+.logo span {
+    color: #ffb000;
+}
+
+.logo:hover {
+    color: #ffb000;
+    font-size: 28px;
+}
+
+.logo:hover span {
+    color: black;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: black;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 900;
+    transition: .2s;
+    align-self: center;
+}
+
+.nav-links a:hover {
+    color: #ffb000;
+    font-size: 25px;
+    text-decoration: underline;
+}
+
+/* =========================
+   MAIN SECTION
+========================= */
+
+.main-section {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    padding: 130px 20px 150px;
+}
+
+/* =========================
+   TEXT CONTAINER
+========================= */
+
+.text-container {
+    width: 50%;
+    max-width: 900px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 35px;
+
+    background: white;
+
+    border: 3px solid black;
+    border-radius: 15px;
+
+    box-shadow: 8px 8px 0 #ffb000;
+
+    gap: 35px;
+    margin-bottom: 75px;
+}
+
+.spanchik {
+    color: #ffb000;
+    background-color: #ffedc6;
+    height: 110%;
+    display: inline-block;
+    border-radius: 11px;
+    padding-left: 7px;
+    padding-right: 7px;
+    transition: 0.3s;
+}
+
+.spanchik:hover {
+    font-size: 25px;
+    color: #fff;
+    background-color: #ffb000;
+}
+
+
+
+/* =========================
+   PARAGRAPHS
+========================= */
+
+.text-container p {
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 600;
+
+    opacity: 0;
+
+    transform: scale(0.88);
+    transform-origin: center center;
+
+    will-change: opacity, transform;
+}
+
+   .titlespan {
+    color:#ffb000;
+   }
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+
+    .text-container {
+        width: 70%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        width: 92%;
+        left: 4%;
+        padding: 12px 15px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .main-section {
+        padding: 110px 15px 100px;
+    }
+
+    .text-container {
+        width: 90%;
+        padding: 22px;
+        gap: 28px;
+    }
+
+    .text-container p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+   
+    .navbar {
+        top: 10px;
+        left: 4%;
+        width: 92%;
+        height: auto;
+        min-height: 52px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+        box-shadow: 4px 4px 0 var(--yellow);
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .logo:hover {
+        font-size: 18px;
+    }
+
+    .nav-links {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-links a:hover {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .navbar {
+        padding: 10px;
+    }
+
+    .nav-links {
+        gap: 7px;
+    }
+
+    .nav-links a {
+        font-size: 8px;
+    }
+
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .text-container p {
+        transition: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FIXED BACKGROUND -->
+
+<div class="background">
+    <video autoplay muted loop src="bgvid.mp4" id="myVideo"></video>
+</div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo" onclick="window.location.href='https://arw-website.github.io/cutest-website-ever/'">
+        PLATFORM<span>RIGHTS</span>
+    </div>
+
+    <div class="nav-links">
+        <a href='https://arw-website.github.io/platform-workers/'>PLATFORM WORKERS</a>
+        <a href='https://arw-website.github.io/platforms/'>PLATFORMS</a>
+        <a href='https://arw-website.github.io/legislators/'>LEGISLATORS</a>
+    </div>
+
+</nav>
+
+<!-- MAIN SECTION -->
+
+<section class="main-section">
+
+    <div class="text-container">
+        <p class="titlespan">Posted by: someone@someone.com</p>
+
+        <p>
+            With the introduction of <span class="spanchik">platform employment</span> in Kazakhstan,
+            almost a million people have gained access to labor through
+            digital platforms.¹ Formally, this kind of employment is governed
+            by civil law, where platform workers accept public offers by
+            platforms, which serves as the main agreement between the two.²
+            However, platforms like Glovo, Yandex.Go, Wolt control their
+            workers like employers do, creating de-facto employment
+            relationships where labor law should apply.³ Despite that,
+            civil-law regulation still allows for contractual provisions
+            that empower platforms to unilaterally change salary or dismiss
+            a platform worker. These practices directly violate labor
+            protections platform workers should enjoy, in the light of
+            de-facto employment. Therefore, the legislature should introduce
+            a new law recognizing platform workers as employees under
+            specialized employment contracts, thereby granting them
+            necessary labor protections, as the relationship between
+            platforms and their workers is employment in substance.
+        </p>
+
+        <p>
+            Before proceeding with the description of the proposed law,
+            the fact of employment relationship between platforms and
+            their workers needs to be properly established. Platforms
+            exercise employment-like control over platform workers by
+            assigning or directing orders, monitoring performance or
+            location, and enforcing internal rules and punishments.⁴
+            As the Supreme Court of the Republic of Kazakhstan recognized
+            in Ospan v Glovo (2021), such conditions constitute a hidden
+            employment relationship, where the public offer served as
+            a sham agreement, under which platforms hid actual employment.⁵
+            Kazakhstani legal scholars likewise emphasize the degree of
+            employer-like control present in the relationship between
+            platforms and their workers.⁶ Despite such controlling conditions
+            being present across platform employment as such, platform
+            workers have to individually pursue legal action for recognition
+            of employment relationships to enforce labor protections.
+        </p>
+
+        <p>
+            For this reason, a new law is proposed that will govern
+            platform employment under labor law. Instead of amending
+            the Labor Code to add a new section dedicated to platform
+            employment, a separate law should be passed, as the Labor Code
+            is primarily designed for the regular type of employment,
+            while special forms such as diplomatic service or employment
+            for professional sportsmen are regulated by dedicated laws.⁷
+            Enacting a separate law for platform employment would allow
+            to set out specific exceptions for platform employment, while
+            general provisions of the Labor Code would apply residually.
+            The main objectives of the proposed law would be (1) to correct
+            legal misclassification of platform workers as civil contractors
+            and (2) providing them with necessary protection.
+        </p>
+
+        <p>
+            To achieve the first objective, specialized employment contracts
+            should be imposed onto platforms and their workers, under the
+            proposed law. In the meantime, it should be prohibited for
+            platform workers to work under public offers and other
+            civil-law agreements, as without this remark, there is a risk
+            that platforms may find a loophole to avoid concluding
+            employment contracts.
+        </p>
+
+        <p>
+            To achieve the second objective, certain platform-specific
+            practices should be recognized as equivalent to the practices
+            of traditional employment. Two major practices that platform
+            workers face are: unilateral changes in salary or working
+            conditions⁸ and unjustified account suspensions, reasons for
+            which range from refusing to take an order up to participating
+            in strikes against said platforms.⁹ Although the Labor Code
+            already prohibits unilateral amendments to employment
+            agreements, as well as unreasonable dismissals, platforms may
+            argue that they differ from in-app arrangements.¹⁰ To eliminate
+            this legal gap, unilaterally changing working conditions,
+            which platform workers face, should be recognized as an attempt
+            to unilaterally alter existing employment contracts. Under
+            labor law, this will require platforms to obtain consent for
+            any changes in working conditions or salary.¹¹ Since the Labor
+            Code already permits altering employment contracts with digital
+            signature, this approach requires no new legal mechanisms
+            and preserves digital interaction between platforms and their
+            workers, while ensuring legality of alteration of contracts.²²
+            Furthermore, account suspensions should be recognized as
+            firing a worker, as in practice, account suspension deprives
+            a platform worker of access to work on a certain platform.
+            Thus, account suspension will fall under the grounds for
+            dismissal in the labor law,¹³ effectively preventing dismissals
+            of workers for expressing dissatisfaction with platforms,
+            which happens in real life.¹⁴
+        </p>
+
+        <p>
+            It is also needed to concern the feasibility of the new law,
+            before implementing it. Implementation of the proposed law
+            may incapacitate all platforms at once, as they will have to
+            enter into employment agreements with all workers at the
+            same time. To avoid that, a period of one year after
+            implantation of the law shall be given to let everyone
+            gradually switch from civil contracts to employment
+            agreements. Civil contracts will remain valid only for one
+            year, but new platform workers will be able to enter only
+            into employment agreements. Yet, imposing labor-law regulation
+            onto platform employment will impose strict schedule rules,
+            as well as increased tax load, under the Labor Code.¹⁵ As many
+            platform workers note, lowered tax regime, free scheduling,
+            and salary once in two weeks, instead of once in a month,
+            are among the main reasons they choose platform employment.¹⁶
+            So, to make this reform feasible, these peculiarities should
+            be retained under the proposed law. By implementing a
+            transition period and preserving the main benefits of
+            platform employment, the proposed law should not face any
+            hindrance in its implementation.
+        </p>
+
+        <p>
+            Summing up, platforms exercise employment-like control over
+            their workers, while remaining governed by civil law.
+            To resolve mismatch between de-facto employment and de-jure
+            civil regulation, a new law should be passed to gradually
+            transition platform workers to employment contracts,
+            preserve the main peculiarities of platform employment,
+            as well as prohibit practices that violate labor protections.
+            Such reform is required to fix a legislative mistake of not
+            regulating platform employment under labor law, as well as
+            provide labor protections needed by platform workers.
+        </p>
+
+    </div>
+
+    <div class="text-container">
+
+        <center><p class="titlespan">Footnotes:</p></center>
+
+<p>¹ ‘Work on Platforms Without Guarantees: How to Protect Nearly a Million Kazakhstanis’ <i>Zakon.kz</i> (18 November 2026) <https://www.zakon.kz/pravo/6534117-rabota-na-platformakh-bez-garantiy-kak-zashchitit-pochti-million-kazakhstantsev.html> accessed 26 November 2026.</p>
+
+<p>² Social Code of the Republic of Kazakhstan, Law No 224-VII of 20 Apr 2023, art 102.</p>
+
+<p>³ ‘Terms and conditions’ (Glovo, n.d.) <https://riderhub.glovoapp.com/kz/terms-conditions> accessed 16 Nov 2026, arts 2.3, 9.3, 5.6, 5.3.2, 4.1, 5.1.7.</p>
+
+<p>⁴ ‘Terms and conditions’ (Yandex.Go, n.d.) <https://yandex.kz/legal/taxi_offer/ru/> accessed 16 Nov 2026, arts 1.5, 2.2.3, 2.2.5, 3.2.2, 3.2.4, 3.4.1.</p>
+
+<p>⁵ <i>Ospan v LLP Glovo Kazakhstan</i> (Civil Chamber of the Supreme Court of the Republic of Kazakhstan, 2021).</p>
+
+<p>⁶ Damir Tailakov and Dauren Bekezhanov, ‘Transformation of the legal status of employee and employer within the framework of digital platforms: theoretical and applied research’ (2026) 102(2) Bulletin of the Innovative University Of Eurasia 174.</p>
+
+<p>⁷ Law “on Diplomatic Service”, Law No 299-II of 7 Mar 2002; Law “on Physical Culture and Sport”, Law No 228-V of 3 Jul 2014.</p>
+
+<p>⁸ ‘Wolt Couriers in Almaty Went on Strike and Secured Retention of Pay’ <i>Masa Media</i> (18 May 2021) <https://masa.media/ru/site/kurery-wolt-v-almaty-ustroili-zabastovku-i-dobilis-sokhraneniya-oplaty-truda> accessed 26 November 2026.</p>
+
+<p>⁹ Shokan Alkhabayev, ‘Strike of Wolt Couriers: The Story Continues’ <i>Tengrinews.kz</i> (18 May 2021) <https://tengrinews.kz/kazakhstan_news/zabastovka-kurerov-wolt-istoriya-poluchila-prodoljenie-437686/> accessed 26 November 2026.</p>
+
+<p>¹⁰ Labor Code of Republic of Kazakhstan, Law No 414-V of 23 Nov 2015, arts 33, 49.</p>
+
+<p>¹¹ Labor Code (n 10) art 33.</p>
+
+<p>¹² Labor Code (n 10) art 33.</p>
+
+<p>¹³ Labor Code (n 10) art 49.</p>
+
+<p>¹⁴ Masa Media (n 8).</p>
+
+<p>¹⁵ Labor Code (n 10) art 33.</p>
+
+<p>¹⁶ Dmitriy Mazorenko, ‘Kazakhstani Couriers Are Pushing Back Against the Gig Economy’ <i>Brave New Europe</i> (7 July 2021) <https://braveneweurope.com/finance/dmitriy-mazorenko-kazakhstani-couriers-are-pushing-back-against-the-gig-economy/> accessed 26 November 2026.</p>
+       
+
+
+    </div>
+
+   <div class="text-container">
+        <center class="titlespan"><p>Table of Cases:</p></center>
+
+<p><i>Ospan v LLP Glovo Kazakhstan</i> (Civil Chamber of the Supreme Court of the Republic of Kazakhstan, 2021)</p>
+
+<center class="titlespan"><p>Table of Legislation:</p></center>
+
+<p>Labor Code of Republic of Kazakhstan, Law No 414-V of 23 Nov 2015</p>
+
+<p>Law “on Diplomatic Service”, Law No 299-II of 7 Mar 2002</p>
+
+<p>Law “on Physical Culture and Sport”, Law No 228-V of 3 Jul 2014</p>
+
+<p>Social Code of the Republic of Kazakhstan, Law No 224-VII of 20 Apr 2023</p>
+
+<center class="titlespan"><p>Secondary sources:</p></center>
+
+<p>Alkhabayev S, ‘Strike of Wolt Couriers: The Story Continues’ <i>Tengrinews.kz</i> (18 May 2021) <https://tengrinews.kz/kazakhstan_news/zabastovka-kurerov-wolt-istoriya-poluchila-prodoljenie-437686/> accessed 26 November 2026</p>
+
+<p>Mazorenko D, ‘Kazakhstani Couriers Are Pushing Back Against the Gig Economy’ <i>Brave New Europe</i> (7 July 2021) <https://braveneweurope.com/finance/dmitriy-mazorenko-kazakhstani-couriers-are-pushing-back-against-the-gig-economy/> accessed 26 November 2026</p>
+
+<p>Tailakov D and Bekezhanov D, ‘Transformation of the legal status of employee and employer within the framework of digital platforms: theoretical and applied research’ (2026) 102(2) Bulletin of the Innovative University Of Eurasia 174</p>
+
+<p>‘Terms and conditions’ (Glovo, n.d.) <https://riderhub.glovoapp.com/kz/terms-conditions> accessed 16 Nov 2026</p>
+
+<p>‘Terms and conditions’ (Yandex.Go, n.d.) <https://yandex.kz/legal/taxi_offer/ru/> accessed 16 Nov 2026</p>
+
+<p>‘Wolt Couriers in Almaty Went on Strike and Secured Retention of Pay’ <i>Masa Media</i> (18 May 2021) <https://masa.media/ru/site/kurery-wolt-v-almaty-ustroili-zabastovku-i-dobilis-sokhraneniya-oplaty-truda> accessed 26 November 2026</p>
+
+<p>‘Work on Platforms Without Guarantees: How to Protect Nearly a Million Kazakhstanis’ <i>Zakon.kz</i> (18 November 2026) <https://www.zakon.kz/pravo/6534117-rabota-na-platformakh-bez-garantiy-kak-zashchitit-pochti-million-kazakhstantsev.html> accessed 26 November 2026</p>
+
+      
+
+   </div>
+
+  </section>
+
+
+<!-- SCROLL ANIMATION -->
+
+<script>
+
+let vid = document.getElementById("myVideo");
+vid.playbackRate = 0.5;
+
+const paragraphs = document.querySelectorAll(
+    ".text-container p"
+);
+
+let ticking = false;
+
+
+/* Clamp value between 0 and 1 */
+
+function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+}
+
+
+/* Calculate visibility based on viewport position */
+
+function updateParagraphs() {
+
+    const viewportHeight = window.innerHeight;
+
+    /*
+       Fade zone controls how gradually paragraphs
+       appear and disappear.
+
+       Larger value = slower, more gradual animation.
+    */
+
+    const fadeZone = viewportHeight * 0.35;
+
+    paragraphs.forEach((paragraph) => {
+
+        const rect = paragraph.getBoundingClientRect();
+
+        /*
+           Animation when entering from below.
+        */
+
+        const entering = clamp(
+            (viewportHeight - rect.top) / fadeZone,
+            0,
+            1
+        );
+
+        /*
+           Animation when leaving through the top.
+        */
+
+        const leaving = clamp(
+            rect.bottom / fadeZone,
+            0,
+            1
+        );
+
+        /*
+           Both conditions must be satisfied.
+           This creates a continuous animation.
+        */
+
+        const visibility = Math.min(entering, leaving);
+
+        /*
+           Opacity:
+           0 = invisible
+           1 = fully visible
+        */
+
+        const opacity = visibility;
+
+        /*
+           Scale:
+           0.88 = smaller
+           1 = normal size
+        */
+
+        const scale = 0.88 + (0.12 * visibility);
+
+        paragraph.style.opacity = opacity;
+
+        paragraph.style.transform =
+            `scale(${scale})`;
+
+    });
+
+    ticking = false;
+}
+
+
+/* Request animation frame */
+
+function requestUpdate() {
+
+    if (!ticking) {
+
+        window.requestAnimationFrame(updateParagraphs);
+
+        ticking = true;
+
+    }
+
+}
+
+
+/* Scroll and resize listeners */
+
+window.addEventListener("scroll", requestUpdate, {
+    passive: true
+});
+
+window.addEventListener("resize", requestUpdate);
+
+
+/* Initial animation */
+
+updateParagraphs();
+
+</script>
+
+</body>
+</html>
